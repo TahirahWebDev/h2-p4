@@ -1,39 +1,28 @@
-FROM python:3.11
+FROM python:3.11-slim
 
-# 1. Set environment variables for Poetry
-ENV POETRY_VERSION=1.8.3 \
-    POETRY_VIRTUALENVS_CREATE=false \
-    POETRY_NO_INTERACTION=1 \
-    PATH="/home/user/.local/bin:$PATH"
+# Install poetry
+RUN pip install poetry
 
-# 2. Set working directory
+# Set the working directory to where the app will live
 WORKDIR /code
 
-# 3. Install Poetry via pip
-RUN pip install --no-cache-dir "poetry==$POETRY_VERSION"
+# Copy poetry files from the local 'backend' folder into the container
+COPY pyproject.toml poetry.lock* ./
 
-# 4. Copy dependency files first to leverage Docker cache
-# We use --chown=user:user to ensure the non-root user can access these files later
-COPY --chown=user:user pyproject.toml poetry.lock* /code/
+# Configure poetry to NOT create a virtual environment inside the container
+RUN poetry config virtualenvs.create false
 
-# 5. Install dependencies
-# --no-root is critical: it tells Poetry to install libraries ONLY and ignore your project folder
-RUN poetry install --no-root --only main
+# Install all dependencies (now includes passlib from your pyproject.toml)
+RUN poetry install --no-interaction --no-ansi --no-root
 
-# 6. Copy the rest of the app code
-COPY --chown=user:user . /code
+# Copy everything from your local 'backend' folder (including src) into /code
+COPY . .
 
-# 7. Hugging Face User Permissions
-# HF requires UID 1000 to avoid permission errors
+# IMPORTANT: Set PYTHONPATH to /code so it can find the 'src' package
+ENV PYTHONPATH=/code
 
-# 1. Create the user FIRST
-RUN useradd -m -u 1000 user
+# Make port available
+EXPOSE 8000
 
-# 2. NOW create the logs directory and set ownership
-RUN mkdir -p /code/logs && chown -R user:user /code/logs
-
-# 3. Switch to the user
-USER user
-
-# 4. Run the app
+# Run the application pointing to the correct path
 CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

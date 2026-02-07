@@ -1,15 +1,11 @@
-from sqlmodel import create_engine, Session
+from sqlmodel import create_engine
 from typing import Generator
 from .config import get_settings
-from .models.user import User
-from .models.todo import Todo
-from .models.conversation import Conversation
-from .models.message import Message
-from .models.conversation_todo import ConversationTodo
+from sqlmodel import Session
 
 # Get database URL from settings
 settings = get_settings()
-DATABASE_URL = settings.database_url
+DATABASE_URL = settings.DATABASE_URL
 
 # Create the engine
 engine = create_engine(DATABASE_URL, echo=True)
@@ -25,3 +21,7 @@ def get_session() -> Generator[Session, None, None]:
     """Get database session"""
     with Session(engine) as session:
         yield session
+
+
+# Define SessionLocal for compatibility with existing code
+SessionLocal = Session

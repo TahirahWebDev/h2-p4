@@ -77,7 +77,7 @@
 
 ## Requirements *(mandatory)*
 
-<!--
+/*
   ACTION REQUIRED: The content in this section represents placeholders.
   Fill them out with the right functional requirements.
 
@@ -86,9 +86,11 @@
   - Phase II: Python REST API, Neon Serverless PostgreSQL, SQLModel, Next.js, Better Auth (signup/signin)
   - Phase III: AI Logic: OpenAI Agents SDK, Conversational Interface: Stateless chat API, Tooling: Model Context Protocol (MCP), MCP Server: Official MCP SDK, Architecture: Agent-driven task management, State Management: Persist conversation and task state in database
   - Rules: AI agents may ONLY interact via MCP tools, MCP tools must be stateless, conversation context must be persisted, no autonomous background agents, no multi-agent orchestration beyond documented scope
+  - Phase IV: Containerization: Docker for packaging applications and dependencies, Orchestration: Kubernetes for service deployment and management, Deployment: Cloud-native practices for scalable infrastructure, Configuration: Environment-based configuration management, Scalability: Horizontal scaling with stateless services, State Management: Externalized state via database and external services, Reliability: High availability and fault tolerance mechanisms
+  - Rules: No new product features may be introduced in Phase IV, AI logic, agents, and MCP behavior must remain unchanged from Phase III, All services must be stateless with no in-memory persistence, Persistence must remain external (database and external services only), No fine-tuning or autonomous agents beyond Phase III specifications, Phase IV focuses exclusively on deployment, scalability, and reliability
   - No future-phase features may be included
   - Agent-centric development: requirements must be implementable without human coding
--->
+*/
 
 ### Functional Requirements
 

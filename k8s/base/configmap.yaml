@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-config
+data:
+  DATABASE_URL: "postgresql://user:password@postgres:5432/todo_db"
+  ENVIRONMENT: "development"
+  LOG_LEVEL: "info"
+  BACKEND_API_URL: "http://backend-service:80"
+  MCP_SERVER_URL: "http://mcp-server-service:8001"
+  FRONTEND_BASE_URL: "http://frontend-service:80"

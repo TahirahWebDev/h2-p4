@@ -1,0 +1,38 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+bases:
+  - ../../base
+
+patchesStrategicMerge:
+  - backend-deployment.yaml
+  - frontend-deployment.yaml
+  - mcp-server-deployment.yaml
+  - ai-agent-deployment.yaml
+
+configMapGenerator:
+- name: todo-config
+  literals:
+    - ENVIRONMENT=production
+    - LOG_LEVEL=warn
+
+secretGenerator:
+- name: todo-secrets
+  literals:
+    - OPENAI_API_KEY=prod-secret-key
+    - DATABASE_PASSWORD=prod-db-password
+    - SECRET_KEY=prod-secret-key
+
+images:
+- name: todo-backend
+  newName: todo-backend
+  newTag: v1.0.0
+- name: todo-frontend
+  newName: todo-frontend
+  newTag: v1.0.0
+- name: todo-mcp-server
+  newName: todo-mcp-server
+  newTag: v1.0.0
+- name: todo-ai-agent
+  newName: todo-ai-agent
+  newTag: v1.0.0

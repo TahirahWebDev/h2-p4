@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from .api.chat_endpoint import router as chat_router
 from .api.auth import router as auth_router
 import uvicorn
@@ -13,9 +14,9 @@ setup_logging()
 settings = get_settings()
 
 app = FastAPI(
-    title=settings.app_name,
+    title="Todo API",
     description="API for conversational todo management using AI",
-    version=settings.app_version
+    version="0.1.0"
 )
 
 
@@ -41,7 +42,7 @@ def read_root():
     from .logging_config import get_logger
     logger = get_logger(__name__)
     logger.info("Application root endpoint accessed")
-    return {"message": settings.app_name}
+    return {"message": "Welcome to the Todo API"}
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host=settings.server_host, port=settings.server_port, reload=True)
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

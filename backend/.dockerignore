@@ -1,41 +1,149 @@
----
-title: Full-Stack Todo App
-emoji: ✅
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 8000
----
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
 
-# Phase II Full-Stack Todo Application
+# C extensions
+*.so
 
-This is a full-stack todo application featuring a Next.js frontend and a Python (FastAPI) backend with Neon PostgreSQL.
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-## 🛠️ Hugging Face Configuration Fixes
-If you are seeing a "Configuration Error," ensure the following:
-* **YAML Block**: The metadata at the top of this file (between the `---` lines) is mandatory for Hugging Face.
-* **app_port**: This must match the port your Docker container exposes (e.g., `8000`).
-* **Filename**: This file must be named exactly `README.md` (case-sensitive).
+# PyInstaller
+#  Usually these files are written by a failed PyInstaller conversion.
+#  http://stackoverflow.com/questions/27671390/how-can-i-get-pyinstaller-to-work-with-a-failed-attempt
+*.manifest
+*.spec
 
-## 🚀 Features
-* **Authentication**: JWT-based sign-up and sign-in.
-* **Todo Management**: Full CRUD operations with Neon Serverless PostgreSQL persistence.
-* **Responsive Design**: Built with Tailwind CSS for mobile and desktop support.
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
 
-## 📦 Tech Stack
-* **Backend**: Python, FastAPI, SQLModel.
-* **Frontend**: Next.js, React, TypeScript.
-* **Database**: Neon Serverless PostgreSQL.
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
 
-## 🛠️ Setup & Deployment
+# Translations
+*.mo
+*.pot
 
-### Environment Variables
-**Important**: Do not upload your `.env` files to Hugging Face. Instead, go to **Settings > Variables and Secrets** in your Space and add:
-* `DATABASE_URL`: Your Neon PostgreSQL connection string.
-* `JWT_SECRET`: A secure key for authentication.
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
 
-### Docker Deployment
-Hugging Face will automatically build your app using the `Dockerfile` in the root. Ensure your `Dockerfile` includes:
-```dockerfile
-# Must bind to 0.0.0.0 and use the port specified in README.md
-CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it's recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# IDE
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.db-journal
+
+# Logs
+*.log
+
+# Environment specific
+.env
+.env.local
+.env.dev
+.env.production
+.env.staging
+.env.testing

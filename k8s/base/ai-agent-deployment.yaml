@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-agent-deployment
+  labels:
+    app: todo-ai-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-ai-agent
+  template:
+    metadata:
+      labels:
+        app: todo-ai-agent
+    spec:
+      containers:
+      - name: ai-agent
+        image: todo-ai-agent:latest
+        ports:
+        - containerPort: 8002
+        envFrom:
+        - configMapRef:
+            name: todo-config
+        - secretRef:
+            name: todo-secrets
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8002
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8002
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"

@@ -11,11 +11,15 @@ from ..database import get_session
 from ..models.user import User as UserModel
 from ..services.user_service import UserService
 from ..services.auth_service import AuthService
+from ..config import get_settings
 import logging
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+# Get settings
+settings = get_settings()
 
 router = APIRouter()
 
@@ -58,7 +62,7 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
     if "sub" in to_encode and "user_id" not in to_encode:
         to_encode["user_id"] = to_encode["sub"]
 
-    encoded_jwt = jwt.encode(to_encode, os.getenv("SECRET_KEY", "fallback-secret"), algorithm="HS256")
+    encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
     return encoded_jwt
 
 
@@ -68,7 +72,7 @@ def verify_token(token: str) -> Optional[User]:
     This function now includes fallback mechanisms for database connection issues.
     """
     try:
-        payload = jwt.decode(token, os.getenv("SECRET_KEY", "fallback-secret"), algorithms=["HS256"])
+        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
         user_id: str = payload.get("sub")
         if user_id is None:
             logger.error("No user ID in token payload")

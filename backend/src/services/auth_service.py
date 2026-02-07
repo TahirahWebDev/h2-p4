@@ -21,9 +21,9 @@ pwd_context = CryptContext(
 # JWT settings
 from ..config import get_settings
 settings = get_settings()
-SECRET_KEY = settings.secret_key
-ALGORITHM = settings.algorithm
-ACCESS_TOKEN_EXPIRE_MINUTES = settings.access_token_expire_minutes
+SECRET_KEY = settings.SECRET_KEY
+ALGORITHM = settings.ALGORITHM
+ACCESS_TOKEN_EXPIRE_MINUTES = settings.ACCESS_TOKEN_EXPIRE_MINUTES
 
 
 class AuthException(Exception):
@@ -32,7 +32,7 @@ class AuthException(Exception):
 
 
 class AuthService:
-    ACCESS_TOKEN_EXPIRE_MINUTES = settings.access_token_expire_minutes
+    ACCESS_TOKEN_EXPIRE_MINUTES = settings.ACCESS_TOKEN_EXPIRE_MINUTES
 
     @staticmethod
     def verify_password(plain_password: str, hashed_password: str) -> bool:

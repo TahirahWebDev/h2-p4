@@ -8,17 +8,28 @@ from .chat_endpoint import router as chat_router
 from ..models.user import User
 from ..models.todo import Todo
 from sqlmodel import SQLModel
-from ..database import engine
+from ..database import engine, get_session
+from sqlmodel import Session, select
+import logging
+from ..config import config
 
 app = FastAPI(title="Todo API", version="0.1.0", redirect_slashes=False)
 
-origins = [
-    "http://localhost:3000",
-]
+# Configure CORS based on environment
+if config.ENVIRONMENT == "development":
+    origins = [
+        "http://localhost:3000",
+        "http://localhost:3001",
+        "http://localhost:8000",
+    ]
+else:
+    origins = [
+        config.FRONTEND_BASE_URL,
+    ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -39,6 +50,34 @@ def on_startup():
 @app.get("/")
 def read_root():
     return {"message": "Welcome to the Todo API"}
+
+@app.get("/healthz")
+def health_check():
+    """Health check endpoint for Kubernetes liveness probe"""
+    return {"status": "healthy"}
+
+@app.get("/ready")
+def readiness_check():
+    """Readiness check endpoint for Kubernetes readiness probe"""
+    # Check database connectivity
+    try:
+        # Attempt a simple database query
+        from ..database import engine
+
+        with Session(engine) as session:
+            # Perform a simple query to test DB connectivity
+            result = session.exec(select(User).limit(1)).first()
+
+        return {"status": "ready"}
+    except Exception as e:
+        logging.error(f"Readiness check failed: {str(e)}")
+        return {"status": "not_ready", "reason": str(e)}, 503
+
+@app.on_event("shutdown")
+def on_shutdown():
+    """Graceful shutdown handler"""
+    logging.info("Shutting down gracefully...")
+    # Add any cleanup code here if needed
 
 @app.exception_handler(Exception)
 async def debug_exception_handler(request: Request, exc: Exception):

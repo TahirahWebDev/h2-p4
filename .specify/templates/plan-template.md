@@ -33,11 +33,13 @@
 
 - [ ] Spec-Driven Development: Confirm all work is based on approved specification
 - [ ] Agent-Centric Development: Verify implementation will be done by AI agent without human coding
-- [ ] Technology Stack Compliance: Confirm tech stack aligns with constitution (Phase I: console only; Phase II: Python REST API, Neon Serverless PostgreSQL, SQLModel, Next.js, Better Auth; Phase III: AI Logic: OpenAI Agents SDK, Conversational Interface: Stateless chat API, Tooling: Model Context Protocol (MCP), MCP Server: Official MCP SDK, Architecture: Agent-driven task management, State Management: Persist conversation and task state in database)
+- [ ] Technology Stack Compliance: Confirm tech stack aligns with constitution (Phase I: console only; Phase II: Python REST API, Neon Serverless PostgreSQL, SQLModel, Next.js, Better Auth; Phase III: AI Logic: OpenAI Agents SDK, Conversational Interface: Stateless chat API, Tooling: Model Context Protocol (MCP), MCP Server: Official MCP SDK, Architecture: Agent-driven task management, State Management: Persist conversation and task state in database; Phase IV: Containerization: Docker for packaging applications and dependencies, Orchestration: Kubernetes for service deployment and management, Deployment: Cloud-native practices for scalable infrastructure, Configuration: Environment-based configuration management, Scalability: Horizontal scaling with stateless services, State Management: Externalized state via database and external services, Reliability: High availability and fault tolerance mechanisms)
 - [ ] Quality Assurance Standards: Verify testing approach meets constitutional requirements
 - [ ] Phase Governance: Ensure no future-phase features leak into current phase
 - [ ] MCP Compliance: Verify AI agents interact only via MCP tools (Phase III+)
 - [ ] State Management: Confirm conversation and task state persistence in database (Phase III+)
+- [ ] Infrastructure Compliance: Verify containerization using Docker and orchestration using Kubernetes (Phase IV+)
+- [ ] Stateless Services: Confirm all services are stateless with external persistence (Phase IV+)
 
 ## Project Structure
 

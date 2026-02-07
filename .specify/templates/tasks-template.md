@@ -31,12 +31,15 @@ Before task execution, ensure each task:
 
 - [ ] Aligns with Spec-Driven Development: Each task is traceable to approved specification
 - [ ] Follows Agent-Centric Development: Tasks must be implementable by AI agents without human coding
-- [ ] Uses Required Technology Stack: Phase I: console only; Phase II: Python REST API, Neon Serverless PostgreSQL, SQLModel, Next.js, Better Auth; Phase III: AI Logic: OpenAI Agents SDK, Conversational Interface: Stateless chat API, Tooling: Model Context Protocol (MCP), MCP Server: Official MCP SDK, Architecture: Agent-driven task management, State Management: Persist conversation and task state in database
+- [ ] Uses Required Technology Stack: Phase I: console only; Phase II: Python REST API, Neon Serverless PostgreSQL, SQLModel, Next.js, Better Auth; Phase III: AI Logic: OpenAI Agents SDK, Conversational Interface: Stateless chat API, Tooling: Model Context Protocol (MCP), MCP Server: Official MCP SDK, Architecture: Agent-driven task management, State Management: Persist conversation and task state in database; Phase IV: Containerization: Docker for packaging applications and dependencies, Orchestration: Kubernetes for service deployment and management, Deployment: Cloud-native practices for scalable infrastructure, Configuration: Environment-based configuration management, Scalability: Horizontal scaling with stateless services, State Management: Externalized state via database and external services, Reliability: High availability and fault tolerance mechanisms
 - [ ] Maintains Phase Governance: No future-phase features included in current phase tasks
 - [ ] Meets Quality Assurance Standards: Testing and validation requirements included
 - [ ] MCP Compliance: AI agents interact only via MCP tools (Phase III+)
 - [ ] State Management: Conversation and task state persistence in database (Phase III+)
 - [ ] Phase III Rules: No autonomous background agents, no multi-agent orchestration beyond documented scope
+- [ ] Phase IV Rules: No new product features introduced in Phase IV, AI logic, agents, and MCP behavior remain unchanged from Phase III, All services must be stateless, Persistence must remain external (database and external services only), Phase IV focuses on deployment, scalability, and reliability only
+- [ ] Infrastructure Compliance: Containerization using Docker and service orchestration using Kubernetes (Phase IV+)
+- [ ] Stateless Architecture: All services must be stateless with externalized state (Phase IV+)
 
 <!--
   ============================================================================
