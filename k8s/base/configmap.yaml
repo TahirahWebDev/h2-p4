@@ -3,9 +3,9 @@ kind: ConfigMap
 metadata:
   name: todo-config
 data:
-  DATABASE_URL: "postgresql://user:password@postgres:5432/todo_db"
+  DATABASE_URL: "postgresql://neondb_owner:npg_5ZR1GUIixTyJ@ep-lively-star-adp208l7-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require"
   ENVIRONMENT: "development"
   LOG_LEVEL: "info"
-  BACKEND_API_URL: "http://backend-service:80"
+  BACKEND_API_URL: "http://backend-service:8000"
   MCP_SERVER_URL: "http://mcp-server-service:8001"
-  FRONTEND_BASE_URL: "http://frontend-service:80"
+  FRONTEND_BASE_URL: "http://frontend-service:3000"
